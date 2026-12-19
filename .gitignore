@@ -1,0 +1,23 @@
+# Virtual environments & Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+src/*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Large PhysioNet raw & processed ICU datasets (downloadable via `sepsis-icu download`)
+data/raw/
+data/processed/
+*.psv
+!artifacts/sample_test_stays.psv
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

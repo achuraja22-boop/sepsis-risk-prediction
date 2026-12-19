@@ -1,0 +1,1352 @@
+{
+  "cohort_audit": {
+    "source": "physionet_2019_cached (physionet_cohort.parquet)",
+    "total_stays": 4000,
+    "sepsis_stays": 302,
+    "sepsis_patient_rate": 0.0755,
+    "total_hours": 154808,
+    "sepsis_hour_rate": 0.0185067955144437,
+    "median_stay_hours": 39.0,
+    "mean_vital_missingness": 0.3273813368818149,
+    "mean_lab_missingness": 0.9479516562451551,
+    "hospitals": {
+      "A": {
+        "n_stays": 2000,
+        "sepsis_stays": 184,
+        "sepsis_patient_rate": 0.092,
+        "n_hours": 78083,
+        "sepsis_hour_rate": 0.02254011756720413,
+        "median_stay_hours": 38.5
+      },
+      "B": {
+        "n_stays": 2000,
+        "sepsis_stays": 118,
+        "sepsis_patient_rate": 0.059,
+        "n_hours": 76725,
+        "sepsis_hour_rate": 0.014402085369827306,
+        "median_stay_hours": 39.0
+      }
+    },
+    "variable_missingness": {
+      "Bilirubin_direct": 0.9979846002790553,
+      "Fibrinogen": 0.9929719394346546,
+      "TroponinI": 0.9902007648183556,
+      "Bilirubin_total": 0.9853948116376414,
+      "Alkalinephos": 0.9840835098961294,
+      "AST": 0.9840124541367371,
+      "Lactate": 0.9729212960570514,
+      "PTT": 0.9699111157046147,
+      "SaO2": 0.9648015606428608,
+      "Phosphate": 0.9601441785954214,
+      "EtCO2": 0.9600279055345977,
+      "HCO3": 0.9584711384424578,
+      "Chloride": 0.9550927600640794,
+      "BaseExcess": 0.944421476926257,
+      "PaCO2": 0.9435623481990595,
+      "Calcium": 0.941831171515684,
+      "Platelets": 0.9409655831739961,
+      "Creatinine": 0.9394863314557387,
+      "Magnesium": 0.9368895664306754,
+      "WBC": 0.9360821146193995,
+      "BUN": 0.9313859748850188,
+      "pH": 0.9293511963206036,
+      "Hgb": 0.9260438737016174,
+      "FiO2": 0.9174525864296419,
+      "Hct": 0.910753966203297,
+      "Potassium": 0.9059673918660535,
+      "Glucose": 0.826559350937936,
+      "Temp": 0.6630277505038499,
+      "DBP": 0.31511291406128883,
+      "Resp": 0.1610188103973955,
+      "SBP": 0.14910082166296315,
+      "O2Sat": 0.1358069350421167,
+      "MAP": 0.1301030954472637,
+      "HR": 0.10485246240504367
+    }
+  },
+  "split_counts": {
+    "train_stays": 2400,
+    "val_stays": 800,
+    "test_stays": 800,
+    "train_hours": 92476,
+    "val_hours": 31059,
+    "test_hours": 31273
+  },
+  "elapsed_seconds": 129.24,
+  "benchmark_metrics": {
+    "A1_xgb_ffill": {
+      "threshold": 0.022,
+      "normalized_utility": 0.2890511781822331,
+      "observed_utility": -262.32222222222225,
+      "inaction_utility": -543.7777777777778,
+      "best_utility": 429.94444444444457,
+      "auroc": 0.7848637307775448,
+      "auprc": 0.06345144735643737,
+      "brier_score": 0.017798888373640315,
+      "ece": 0.002044414575736207,
+      "hour_sensitivity": 0.534965034965035,
+      "hour_specificity": 0.8348913716165597,
+      "patient_sensitivity": 0.6557377049180327,
+      "patient_specificity": 0.774018944519621,
+      "patient_ppv": 0.1932367149758454,
+      "median_lead_time_h": 12.0,
+      "iqr_lead_time_h": 2.5,
+      "false_alarms_per_24h": 3.8698727015558694,
+      "fa_per_24h_at_80_sens": 7.171343047926055,
+      "median_lead_h_at_80_sens": 12.0,
+      "n_stays": 800,
+      "n_sepsis_stays": 61,
+      "n_hours": 31273,
+      "reliability": {
+        "mean_predicted_prob": [
+          0.014772132848635842,
+          0.1401950264219324,
+          0.23942664362492277
+        ],
+        "fraction_positives": [
+          0.014950111048496702,
+          0.12456344586728754,
+          0.05668016194331984
+        ],
+        "bin_counts": [
+          30167,
+          859,
+          247,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "calibration_method": "platt",
+      "n_features": 40,
+      "model_family": "XGBOOST (ffill_only)"
+    },
+    "A1_lgb_ffill": {
+      "threshold": 0.026000000000000002,
+      "normalized_utility": 0.28040737148399597,
+      "observed_utility": -270.73888888888905,
+      "inaction_utility": -543.7777777777778,
+      "best_utility": 429.94444444444457,
+      "auroc": 0.7952102537376633,
+      "auprc": 0.07718775704536043,
+      "brier_score": 0.017453849318121658,
+      "ece": 0.0024005848306587205,
+      "hour_sensitivity": 0.5244755244755245,
+      "hour_specificity": 0.8390280446890981,
+      "patient_sensitivity": 0.6721311475409836,
+      "patient_specificity": 0.699594046008119,
+      "patient_ppv": 0.155893536121673,
+      "median_lead_time_h": 12.0,
+      "iqr_lead_time_h": 6.0,
+      "false_alarms_per_24h": 3.771191737113911,
+      "fa_per_24h_at_80_sens": 4.604059077004046,
+      "median_lead_h_at_80_sens": 12.0,
+      "n_stays": 800,
+      "n_sepsis_stays": 61,
+      "n_hours": 31273,
+      "reliability": {
+        "mean_predicted_prob": [
+          0.015157554729200677,
+          0.13261164121929467,
+          0.20441092578967412
+        ],
+        "fraction_positives": [
+          0.016133821637137485,
+          0.08691099476439791,
+          0.0
+        ],
+        "bin_counts": [
+          30309,
+          955,
+          9,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "calibration_method": "platt",
+      "n_features": 40,
+      "model_family": "LIGHTGBM (ffill_only)"
+    },
+    "A2_xgb_masks": {
+      "threshold": 0.014,
+      "normalized_utility": 0.3196439778627258,
+      "observed_utility": -232.5333333333336,
+      "inaction_utility": -543.7777777777778,
+      "best_utility": 429.94444444444457,
+      "auroc": 0.8142720118225801,
+      "auprc": 0.07009542109555712,
+      "brier_score": 0.017622099600700127,
+      "ece": 0.002563828472994827,
+      "hour_sensitivity": 0.7534965034965035,
+      "hour_specificity": 0.7137552522719129,
+      "patient_sensitivity": 0.8852459016393442,
+      "patient_specificity": 0.489851150202977,
+      "patient_ppv": 0.12529002320185614,
+      "median_lead_time_h": 12.0,
+      "iqr_lead_time_h": 1.75,
+      "false_alarms_per_24h": 6.7608302358475045,
+      "fa_per_24h_at_80_sens": 5.125884016973126,
+      "median_lead_h_at_80_sens": 12.0,
+      "n_stays": 800,
+      "n_sepsis_stays": 61,
+      "n_hours": 31273,
+      "reliability": {
+        "mean_predicted_prob": [
+          0.014756813924093642,
+          0.12946806180159137,
+          0.2343695390574231
+        ],
+        "fraction_positives": [
+          0.0156032597893063,
+          0.09947089947089947,
+          0.04929577464788732
+        ],
+        "bin_counts": [
+          30186,
+          945,
+          142,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "calibration_method": "platt",
+      "n_features": 124,
+      "model_family": "XGBOOST (ffill_masks)"
+    },
+    "A2_lgb_masks": {
+      "threshold": 0.042,
+      "normalized_utility": 0.24214069721001866,
+      "observed_utility": -308.00000000000017,
+      "inaction_utility": -543.7777777777778,
+      "best_utility": 429.94444444444457,
+      "auroc": 0.8034593415444202,
+      "auprc": 0.06413916394211785,
+      "brier_score": 0.017611201254469105,
+      "ece": 0.0021411124669184095,
+      "hour_sensitivity": 0.36363636363636365,
+      "hour_specificity": 0.9170711051757272,
+      "patient_sensitivity": 0.5081967213114754,
+      "patient_specificity": 0.8430311231393776,
+      "patient_ppv": 0.2108843537414966,
+      "median_lead_time_h": 12.0,
+      "iqr_lead_time_h": 7.0,
+      "false_alarms_per_24h": 1.9262524259070426,
+      "fa_per_24h_at_80_sens": 4.267754350185849,
+      "median_lead_h_at_80_sens": 12.0,
+      "n_stays": 800,
+      "n_sepsis_stays": 61,
+      "n_hours": 31273,
+      "reliability": {
+        "mean_predicted_prob": [
+          0.015524790156911002,
+          0.13362330298058808,
+          0.2198955239309188
+        ],
+        "fraction_positives": [
+          0.016613794682277527,
+          0.08878504672897196,
+          0.12962962962962962
+        ],
+        "bin_counts": [
+          30577,
+          642,
+          54,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "calibration_method": "platt",
+      "n_features": 124,
+      "model_family": "LIGHTGBM (ffill_masks)"
+    },
+    "A3_xgb_deltas": {
+      "threshold": 0.026000000000000002,
+      "normalized_utility": 0.31628344839390654,
+      "observed_utility": -235.80555555555557,
+      "inaction_utility": -543.7777777777778,
+      "best_utility": 429.94444444444457,
+      "auroc": 0.8173611916242449,
+      "auprc": 0.07615361814660421,
+      "brier_score": 0.01747254338264708,
+      "ece": 0.001570461420134573,
+      "hour_sensitivity": 0.4965034965034965,
+      "hour_specificity": 0.8772678414383897,
+      "patient_sensitivity": 0.6721311475409836,
+      "patient_specificity": 0.7875507442489851,
+      "patient_ppv": 0.20707070707070707,
+      "median_lead_time_h": 12.0,
+      "iqr_lead_time_h": 7.0,
+      "false_alarms_per_24h": 2.853853491661458,
+      "fa_per_24h_at_80_sens": 3.8809249695733694,
+      "median_lead_h_at_80_sens": 12.0,
+      "n_stays": 800,
+      "n_sepsis_stays": 61,
+      "n_hours": 31273,
+      "reliability": {
+        "mean_predicted_prob": [
+          0.01495075272687134,
+          0.14097908204959256,
+          0.21917614057018933
+        ],
+        "fraction_positives": [
+          0.01566091010571935,
+          0.11838440111420613,
+          0.10309278350515463
+        ],
+        "bin_counts": [
+          30458,
+          718,
+          97,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "calibration_method": "platt",
+      "n_features": 247,
+      "model_family": "XGBOOST (full_deltas)"
+    },
+    "A3_lgb_deltas": {
+      "threshold": 0.022,
+      "normalized_utility": 0.30039367832487,
+      "observed_utility": -251.2777777777779,
+      "inaction_utility": -543.7777777777778,
+      "best_utility": 429.94444444444457,
+      "auroc": 0.7936753443943764,
+      "auprc": 0.07274436001478836,
+      "brier_score": 0.017521159900147746,
+      "ece": 0.002195368670749887,
+      "hour_sensitivity": 0.5804195804195804,
+      "hour_specificity": 0.8142731507117033,
+      "patient_sensitivity": 0.8360655737704918,
+      "patient_specificity": 0.5832205683355887,
+      "patient_ppv": 0.14206128133704735,
+      "median_lead_time_h": 12.0,
+      "iqr_lead_time_h": 7.0,
+      "false_alarms_per_24h": 4.365645866912272,
+      "fa_per_24h_at_80_sens": 4.0293411400940755,
+      "median_lead_h_at_80_sens": 12.0,
+      "n_stays": 800,
+      "n_sepsis_stays": 61,
+      "n_hours": 31273,
+      "reliability": {
+        "mean_predicted_prob": [
+          0.015295028630511283,
+          0.1292391634119051,
+          0.21112409672383423
+        ],
+        "fraction_positives": [
+          0.01659046374918354,
+          0.09020217729393468,
+          0.6
+        ],
+        "bin_counts": [
+          30620,
+          643,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "calibration_method": "platt",
+      "n_features": 247,
+      "model_family": "LIGHTGBM (full_deltas)"
+    },
+    "B1_masked_lstm": {
+      "threshold": 0.018000000000000002,
+      "normalized_utility": 0.36044959205796706,
+      "observed_utility": -192.80000000000067,
+      "inaction_utility": -543.7777777777778,
+      "best_utility": 429.94444444444457,
+      "auroc": 0.7837963923637028,
+      "auprc": 0.10463373924371264,
+      "brier_score": 0.01738682009909197,
+      "ece": 0.0010516610955965224,
+      "hour_sensitivity": 0.6188811188811189,
+      "hour_specificity": 0.8285397869776229,
+      "patient_sensitivity": 0.7704918032786885,
+      "patient_specificity": 0.4979702300405954,
+      "patient_ppv": 0.11244019138755981,
+      "median_lead_time_h": 12.0,
+      "iqr_lead_time_h": 6.0,
+      "false_alarms_per_24h": 4.015131081214434,
+      "fa_per_24h_at_80_sens": 4.123285418242821,
+      "median_lead_h_at_80_sens": 12.0,
+      "n_stays": 800,
+      "n_sepsis_stays": 61,
+      "n_hours": 31273,
+      "reliability": {
+        "mean_predicted_prob": [
+          0.015419941385584132,
+          0.1426808820133324,
+          0.22861439250289892,
+          0.30174359056569233
+        ],
+        "fraction_positives": [
+          0.01570886241654667,
+          0.11498257839721254,
+          0.176056338028169,
+          1.0
+        ],
+        "bin_counts": [
+          30556,
+          574,
+          142,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "calibration_method": "platt",
+      "n_features": 34,
+      "model_family": "LSTM + Masking",
+      "epochs_trained": 5
+    },
+    "B2_grud": {
+      "threshold": 0.026000000000000002,
+      "normalized_utility": 0.41126832886403825,
+      "observed_utility": -143.3166666666667,
+      "inaction_utility": -543.7777777777778,
+      "best_utility": 429.94444444444457,
+      "auroc": 0.8224491218367641,
+      "auprc": 0.0863752160592689,
+      "brier_score": 0.01716930225279883,
+      "ece": 0.0014037105636595887,
+      "hour_sensitivity": 0.7167832167832168,
+      "hour_specificity": 0.8008859646265594,
+      "patient_sensitivity": 0.8852459016393442,
+      "patient_specificity": 0.6589986468200271,
+      "patient_ppv": 0.17647058823529413,
+      "median_lead_time_h": 12.0,
+      "iqr_lead_time_h": 6.75,
+      "false_alarms_per_24h": 4.675898819117792,
+      "fa_per_24h_at_80_sens": 2.995164632742344,
+      "median_lead_h_at_80_sens": 12.0,
+      "n_stays": 800,
+      "n_sepsis_stays": 61,
+      "n_hours": 31273,
+      "reliability": {
+        "mean_predicted_prob": [
+          0.015266660723852864,
+          0.1203353627916731
+        ],
+        "fraction_positives": [
+          0.014002062061396215,
+          0.1252072968490879
+        ],
+        "bin_counts": [
+          30067,
+          1206,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "calibration_method": "platt",
+      "n_features": 34,
+      "model_family": "GRU-D (Exp Decay)",
+      "epochs_trained": 11
+    },
+    "C1_hybrid_blend": {
+      "threshold": 0.018000000000000002,
+      "normalized_utility": 0.41262623381069197,
+      "observed_utility": -141.99444444444455,
+      "inaction_utility": -543.7777777777778,
+      "best_utility": 429.94444444444457,
+      "auroc": 0.8371104970727133,
+      "auprc": 0.08760577689880275,
+      "brier_score": 0.017171994001871232,
+      "ece": 0.0009429083928461292,
+      "hour_sensitivity": 0.7622377622377622,
+      "hour_specificity": 0.7704635028174978,
+      "patient_sensitivity": 0.9016393442622951,
+      "patient_specificity": 0.6129905277401895,
+      "patient_ppv": 0.16129032258064516,
+      "median_lead_time_h": 12.0,
+      "iqr_lead_time_h": 6.0,
+      "false_alarms_per_24h": 5.40061182197954,
+      "fa_per_24h_at_80_sens": 2.781224301832177,
+      "median_lead_h_at_80_sens": 12.0,
+      "n_stays": 800,
+      "n_sepsis_stays": 61,
+      "n_hours": 31273,
+      "reliability": {
+        "mean_predicted_prob": [
+          0.014193074895842869,
+          0.12924967559057496
+        ],
+        "fraction_positives": [
+          0.013476908671370766,
+          0.12335766423357664
+        ],
+        "bin_counts": [
+          29903,
+          1370,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "calibration_method": "platt",
+      "alpha_tree": 0.5,
+      "base_tree": "A3_xgb_deltas",
+      "model_family": "Hybrid (A3_xgb_deltas + GRU-D)"
+    }
+  },
+  "gap_stratified_analysis": {
+    "Lactate": {
+      "A3_xgb_deltas": [
+        {
+          "gap_bucket": "Fresh (0\u20132h)",
+          "n_hours": 2035,
+          "pos_rate": 0.04864864864864865,
+          "auroc": 0.6362331997662577,
+          "auprc": 0.098017003761664,
+          "brier_score": 0.04620881411172717,
+          "recall_at_thr": 0.43434343434343436
+        },
+        {
+          "gap_bucket": "Moderate (3\u20138h)",
+          "n_hours": 2251,
+          "pos_rate": 0.04531319413593958,
+          "auroc": 0.6235891750837143,
+          "auprc": 0.07045222807874522,
+          "brier_score": 0.04369383132332359,
+          "recall_at_thr": 0.3431372549019608
+        },
+        {
+          "gap_bucket": "Stale (>8h / Missing)",
+          "n_hours": 26987,
+          "pos_rate": 0.013747359839922925,
+          "auroc": 0.8338460156507608,
+          "auprc": 0.0782941467865521,
+          "brier_score": 0.013118505138746654,
+          "recall_at_thr": 0.555256064690027
+        }
+      ],
+      "A3_lgb_deltas": [
+        {
+          "gap_bucket": "Fresh (0\u20132h)",
+          "n_hours": 2035,
+          "pos_rate": 0.04864864864864865,
+          "auroc": 0.6239278111695468,
+          "auprc": 0.10812045919275654,
+          "brier_score": 0.04616836555639872,
+          "recall_at_thr": 0.6565656565656566
+        },
+        {
+          "gap_bucket": "Moderate (3\u20138h)",
+          "n_hours": 2251,
+          "pos_rate": 0.04531319413593958,
+          "auroc": 0.6092505406071224,
+          "auprc": 0.11302561046890487,
+          "brier_score": 0.04323682034139279,
+          "recall_at_thr": 0.6078431372549019
+        },
+        {
+          "gap_bucket": "Stale (>8h / Missing)",
+          "n_hours": 26987,
+          "pos_rate": 0.013747359839922925,
+          "auroc": 0.8163796253312561,
+          "auprc": 0.0636276982492005,
+          "brier_score": 0.013216012415665834,
+          "recall_at_thr": 0.5525606469002695
+        }
+      ],
+      "B1_masked_lstm": [
+        {
+          "gap_bucket": "Fresh (0\u20132h)",
+          "n_hours": 2035,
+          "pos_rate": 0.04864864864864865,
+          "auroc": 0.61055284247433,
+          "auprc": 0.11377638712333829,
+          "brier_score": 0.046106376820603506,
+          "recall_at_thr": 0.5757575757575758
+        },
+        {
+          "gap_bucket": "Moderate (3\u20138h)",
+          "n_hours": 2251,
+          "pos_rate": 0.04531319413593958,
+          "auroc": 0.6382266261553482,
+          "auprc": 0.146379456535422,
+          "brier_score": 0.04266465085742304,
+          "recall_at_thr": 0.5980392156862745
+        },
+        {
+          "gap_bucket": "Stale (>8h / Missing)",
+          "n_hours": 26987,
+          "pos_rate": 0.013747359839922925,
+          "auroc": 0.8061060793134989,
+          "auprc": 0.09290970548864236,
+          "brier_score": 0.01311273646751828,
+          "recall_at_thr": 0.6361185983827493
+        }
+      ],
+      "B2_grud": [
+        {
+          "gap_bucket": "Fresh (0\u20132h)",
+          "n_hours": 2035,
+          "pos_rate": 0.04864864864864865,
+          "auroc": 0.7253683529509976,
+          "auprc": 0.10840992383471687,
+          "brier_score": 0.04511428267511261,
+          "recall_at_thr": 0.8181818181818182
+        },
+        {
+          "gap_bucket": "Moderate (3\u20138h)",
+          "n_hours": 2251,
+          "pos_rate": 0.04531319413593958,
+          "auroc": 0.6983412257411108,
+          "auprc": 0.09088183139996564,
+          "brier_score": 0.04253845439855434,
+          "recall_at_thr": 0.6666666666666666
+        },
+        {
+          "gap_bucket": "Stale (>8h / Missing)",
+          "n_hours": 26987,
+          "pos_rate": 0.013747359839922925,
+          "auroc": 0.8292522301807397,
+          "auprc": 0.08380882397284402,
+          "brier_score": 0.012946009680838103,
+          "recall_at_thr": 0.7035040431266847
+        }
+      ]
+    },
+    "Temp": {
+      "A3_xgb_deltas": [
+        {
+          "gap_bucket": "Fresh (0\u20132h)",
+          "n_hours": 21920,
+          "pos_rate": 0.018795620437956205,
+          "auroc": 0.8093303169197824,
+          "auprc": 0.07166094676931672,
+          "brier_score": 0.018036216667868633,
+          "recall_at_thr": 0.5024271844660194
+        },
+        {
+          "gap_bucket": "Moderate (3\u20138h)",
+          "n_hours": 6727,
+          "pos_rate": 0.016797978296417423,
+          "auroc": 0.8407226826442167,
+          "auprc": 0.08220336838394068,
+          "brier_score": 0.015998116652321353,
+          "recall_at_thr": 0.49557522123893805
+        },
+        {
+          "gap_bucket": "Stale (>8h / Missing)",
+          "n_hours": 2626,
+          "pos_rate": 0.0178979436405179,
+          "auroc": 0.7872464174634733,
+          "auprc": 0.16564202708348427,
+          "brier_score": 0.01654442083993753,
+          "recall_at_thr": 0.44680851063829785
+        }
+      ],
+      "A3_lgb_deltas": [
+        {
+          "gap_bucket": "Fresh (0\u20132h)",
+          "n_hours": 21920,
+          "pos_rate": 0.018795620437956205,
+          "auroc": 0.7892979198528071,
+          "auprc": 0.07428290217160521,
+          "brier_score": 0.01802610727606079,
+          "recall_at_thr": 0.5800970873786407
+        },
+        {
+          "gap_bucket": "Moderate (3\u20138h)",
+          "n_hours": 6727,
+          "pos_rate": 0.016797978296417423,
+          "auroc": 0.8210466668985874,
+          "auprc": 0.0729256925870025,
+          "brier_score": 0.016055564667571437,
+          "recall_at_thr": 0.5575221238938053
+        },
+        {
+          "gap_bucket": "Stale (>8h / Missing)",
+          "n_hours": 2626,
+          "pos_rate": 0.0178979436405179,
+          "auroc": 0.7665844422627937,
+          "auprc": 0.10551872418025557,
+          "brier_score": 0.017060616354651517,
+          "recall_at_thr": 0.6382978723404256
+        }
+      ],
+      "B1_masked_lstm": [
+        {
+          "gap_bucket": "Fresh (0\u20132h)",
+          "n_hours": 21920,
+          "pos_rate": 0.018795620437956205,
+          "auroc": 0.7701990205495901,
+          "auprc": 0.11297566457971013,
+          "brier_score": 0.017852557674082024,
+          "recall_at_thr": 0.616504854368932
+        },
+        {
+          "gap_bucket": "Moderate (3\u20138h)",
+          "n_hours": 6727,
+          "pos_rate": 0.016797978296417423,
+          "auroc": 0.8228308950443014,
+          "auprc": 0.08524318043245986,
+          "brier_score": 0.016071032045839793,
+          "recall_at_thr": 0.6460176991150443
+        },
+        {
+          "gap_bucket": "Stale (>8h / Missing)",
+          "n_hours": 2626,
+          "pos_rate": 0.0178979436405179,
+          "auroc": 0.8010526923679803,
+          "auprc": 0.11763749949650765,
+          "brier_score": 0.016869812707791677,
+          "recall_at_thr": 0.574468085106383
+        }
+      ],
+      "B2_grud": [
+        {
+          "gap_bucket": "Fresh (0\u20132h)",
+          "n_hours": 21920,
+          "pos_rate": 0.018795620437956205,
+          "auroc": 0.815722102049181,
+          "auprc": 0.07755335477024491,
+          "brier_score": 0.01774179066947674,
+          "recall_at_thr": 0.720873786407767
+        },
+        {
+          "gap_bucket": "Moderate (3\u20138h)",
+          "n_hours": 6727,
+          "pos_rate": 0.016797978296417423,
+          "auroc": 0.832333398449521,
+          "auprc": 0.09985783345393978,
+          "brier_score": 0.01571024344117261,
+          "recall_at_thr": 0.6991150442477876
+        },
+        {
+          "gap_bucket": "Stale (>8h / Missing)",
+          "n_hours": 2626,
+          "pos_rate": 0.0178979436405179,
+          "auroc": 0.8492323430655128,
+          "auprc": 0.41919200562838754,
+          "brier_score": 0.01612822934047204,
+          "recall_at_thr": 0.723404255319149
+        }
+      ]
+    }
+  },
+  "global_shap_xgb": [
+    {
+      "feature": "ICULOS",
+      "importance": 0.1125413179397583
+    },
+    {
+      "feature": "dt_FiO2",
+      "importance": 0.09272966533899307
+    },
+    {
+      "feature": "Temp_r12_min",
+      "importance": 0.025389617308974266
+    },
+    {
+      "feature": "dt_PaCO2",
+      "importance": 0.023363424465060234
+    },
+    {
+      "feature": "unique_labs_ordered_cum",
+      "importance": 0.0196241345256567
+    },
+    {
+      "feature": "Lactate_ffill",
+      "importance": 0.017462002113461494
+    },
+    {
+      "feature": "WBC_ffill",
+      "importance": 0.017131954431533813
+    },
+    {
+      "feature": "SBP_r12_mean",
+      "importance": 0.015554925426840782
+    },
+    {
+      "feature": "Unit1",
+      "importance": 0.015034175477921963
+    },
+    {
+      "feature": "WBC_lab_diff",
+      "importance": 0.012061743065714836
+    },
+    {
+      "feature": "Resp_r12_min",
+      "importance": 0.010817835107445717
+    },
+    {
+      "feature": "Unit2",
+      "importance": 0.009015551768243313
+    },
+    {
+      "feature": "SBP_delta_6h",
+      "importance": 0.008772486820816994
+    },
+    {
+      "feature": "EtCO2_ffill",
+      "importance": 0.008459917269647121
+    },
+    {
+      "feature": "Hgb_ffill",
+      "importance": 0.006563177332282066
+    },
+    {
+      "feature": "Calcium_ffill",
+      "importance": 0.006094510201364756
+    },
+    {
+      "feature": "Resp_r12_mean",
+      "importance": 0.005971715319901705
+    },
+    {
+      "feature": "SBP_r12_max",
+      "importance": 0.005830945447087288
+    },
+    {
+      "feature": "HospAdmTime",
+      "importance": 0.005124462302774191
+    },
+    {
+      "feature": "O2Sat_r12_std",
+      "importance": 0.004777263849973679
+    }
+  ],
+  "global_shap_lgb": [
+    {
+      "feature": "dt_FiO2",
+      "importance": 0.1405099095391204
+    },
+    {
+      "feature": "ICULOS",
+      "importance": 0.12214641217765433
+    },
+    {
+      "feature": "unique_labs_ordered_cum",
+      "importance": 0.11106735097175062
+    },
+    {
+      "feature": "Unit1",
+      "importance": 0.08460671036211545
+    },
+    {
+      "feature": "Lactate_ffill",
+      "importance": 0.06392516876695961
+    },
+    {
+      "feature": "WBC_ffill",
+      "importance": 0.06329174144051825
+    },
+    {
+      "feature": "dt_PaCO2",
+      "importance": 0.05062733285127319
+    },
+    {
+      "feature": "HospAdmTime",
+      "importance": 0.04694121381571014
+    },
+    {
+      "feature": "SBP_delta_6h",
+      "importance": 0.04361563708899637
+    },
+    {
+      "feature": "PaCO2_ffill",
+      "importance": 0.03840311412933472
+    },
+    {
+      "feature": "Hgb_ffill",
+      "importance": 0.03813095384045315
+    },
+    {
+      "feature": "Hct_ffill",
+      "importance": 0.031065836732934612
+    },
+    {
+      "feature": "Temp_r12_min",
+      "importance": 0.029661930173208447
+    },
+    {
+      "feature": "Magnesium_ffill",
+      "importance": 0.029297820229306857
+    },
+    {
+      "feature": "WBC_lab_diff",
+      "importance": 0.027594821988033157
+    },
+    {
+      "feature": "BUN_ffill",
+      "importance": 0.02570108751980397
+    },
+    {
+      "feature": "SBP_r12_mean",
+      "importance": 0.024008378902249425
+    },
+    {
+      "feature": "dt_Calcium",
+      "importance": 0.023727477541625967
+    },
+    {
+      "feature": "Temp_r6_min",
+      "importance": 0.022224297647802625
+    },
+    {
+      "feature": "Temp_delta_6h",
+      "importance": 0.021002660427267957
+    }
+  ],
+  "grud_learned_decays": [
+    {
+      "feature": "EtCO2",
+      "w_gamma_x": 0.2823,
+      "b_gamma_x": 0.0357,
+      "gamma_at_6h": 0.1773,
+      "gamma_at_12h": 0.0326,
+      "gamma_at_24h": 0.0011,
+      "half_life_hours": 2.45
+    },
+    {
+      "feature": "SBP",
+      "w_gamma_x": 0.2548,
+      "b_gamma_x": 0.0612,
+      "gamma_at_6h": 0.2039,
+      "gamma_at_12h": 0.0442,
+      "gamma_at_24h": 0.0021,
+      "half_life_hours": 2.72
+    },
+    {
+      "feature": "O2Sat",
+      "w_gamma_x": 0.2511,
+      "b_gamma_x": 0.0491,
+      "gamma_at_6h": 0.2111,
+      "gamma_at_12h": 0.0468,
+      "gamma_at_24h": 0.0023,
+      "half_life_hours": 2.76
+    },
+    {
+      "feature": "DBP",
+      "w_gamma_x": 0.2407,
+      "b_gamma_x": 0.1049,
+      "gamma_at_6h": 0.2125,
+      "gamma_at_12h": 0.0501,
+      "gamma_at_24h": 0.0028,
+      "half_life_hours": 2.88
+    },
+    {
+      "feature": "HR",
+      "w_gamma_x": 0.2263,
+      "b_gamma_x": 0.0544,
+      "gamma_at_6h": 0.2437,
+      "gamma_at_12h": 0.0627,
+      "gamma_at_24h": 0.0041,
+      "half_life_hours": 3.06
+    },
+    {
+      "feature": "PaCO2",
+      "w_gamma_x": 0.2268,
+      "b_gamma_x": -0.0312,
+      "gamma_at_6h": 0.2646,
+      "gamma_at_12h": 0.0679,
+      "gamma_at_24h": 0.0045,
+      "half_life_hours": 3.06
+    },
+    {
+      "feature": "Platelets",
+      "w_gamma_x": 0.2086,
+      "b_gamma_x": 0.0316,
+      "gamma_at_6h": 0.2772,
+      "gamma_at_12h": 0.0793,
+      "gamma_at_24h": 0.0065,
+      "half_life_hours": 3.32
+    },
+    {
+      "feature": "PTT",
+      "w_gamma_x": 0.2081,
+      "b_gamma_x": 0.0016,
+      "gamma_at_6h": 0.2864,
+      "gamma_at_12h": 0.0821,
+      "gamma_at_24h": 0.0068,
+      "half_life_hours": 3.33
+    },
+    {
+      "feature": "Creatinine",
+      "w_gamma_x": 0.2048,
+      "b_gamma_x": 0.0394,
+      "gamma_at_6h": 0.2813,
+      "gamma_at_12h": 0.0823,
+      "gamma_at_24h": 0.007,
+      "half_life_hours": 3.38
+    },
+    {
+      "feature": "Magnesium",
+      "w_gamma_x": 0.2021,
+      "b_gamma_x": 0.0491,
+      "gamma_at_6h": 0.2832,
+      "gamma_at_12h": 0.0842,
+      "gamma_at_24h": 0.0075,
+      "half_life_hours": 3.43
+    },
+    {
+      "feature": "Fibrinogen",
+      "w_gamma_x": 0.2016,
+      "b_gamma_x": -0.0222,
+      "gamma_at_6h": 0.3051,
+      "gamma_at_12h": 0.091,
+      "gamma_at_24h": 0.0081,
+      "half_life_hours": 3.44
+    },
+    {
+      "feature": "Glucose",
+      "w_gamma_x": 0.1798,
+      "b_gamma_x": 0.0732,
+      "gamma_at_6h": 0.316,
+      "gamma_at_12h": 0.1074,
+      "gamma_at_24h": 0.0124,
+      "half_life_hours": 3.86
+    },
+    {
+      "feature": "Hct",
+      "w_gamma_x": 0.1751,
+      "b_gamma_x": 0.0323,
+      "gamma_at_6h": 0.3386,
+      "gamma_at_12h": 0.1184,
+      "gamma_at_24h": 0.0145,
+      "half_life_hours": 3.96
+    },
+    {
+      "feature": "AST",
+      "w_gamma_x": 0.1607,
+      "b_gamma_x": -0.0087,
+      "gamma_at_6h": 0.3846,
+      "gamma_at_12h": 0.1466,
+      "gamma_at_24h": 0.0213,
+      "half_life_hours": 4.31
+    },
+    {
+      "feature": "MAP",
+      "w_gamma_x": 0.1592,
+      "b_gamma_x": 0.0966,
+      "gamma_at_6h": 0.3494,
+      "gamma_at_12h": 0.1345,
+      "gamma_at_24h": 0.0199,
+      "half_life_hours": 4.36
+    },
+    {
+      "feature": "BaseExcess",
+      "w_gamma_x": 0.1574,
+      "b_gamma_x": -0.0412,
+      "gamma_at_6h": 0.4052,
+      "gamma_at_12h": 0.1576,
+      "gamma_at_24h": 0.0238,
+      "half_life_hours": 4.4
+    },
+    {
+      "feature": "Calcium",
+      "w_gamma_x": 0.15,
+      "b_gamma_x": -0.0035,
+      "gamma_at_6h": 0.4079,
+      "gamma_at_12h": 0.1658,
+      "gamma_at_24h": 0.0274,
+      "half_life_hours": 4.62
+    },
+    {
+      "feature": "Chloride",
+      "w_gamma_x": 0.1295,
+      "b_gamma_x": 0.0187,
+      "gamma_at_6h": 0.4513,
+      "gamma_at_12h": 0.2075,
+      "gamma_at_24h": 0.0439,
+      "half_life_hours": 5.35
+    },
+    {
+      "feature": "Alkalinephos",
+      "w_gamma_x": 0.1276,
+      "b_gamma_x": -0.0358,
+      "gamma_at_6h": 0.482,
+      "gamma_at_12h": 0.2242,
+      "gamma_at_24h": 0.0485,
+      "half_life_hours": 5.43
+    },
+    {
+      "feature": "BUN",
+      "w_gamma_x": 0.1266,
+      "b_gamma_x": 0.0155,
+      "gamma_at_6h": 0.4606,
+      "gamma_at_12h": 0.2155,
+      "gamma_at_24h": 0.0472,
+      "half_life_hours": 5.47
+    },
+    {
+      "feature": "Bilirubin_total",
+      "w_gamma_x": 0.1157,
+      "b_gamma_x": 0.0011,
+      "gamma_at_6h": 0.499,
+      "gamma_at_12h": 0.2493,
+      "gamma_at_24h": 0.0622,
+      "half_life_hours": 5.99
+    },
+    {
+      "feature": "FiO2",
+      "w_gamma_x": 0.1104,
+      "b_gamma_x": -0.0855,
+      "gamma_at_6h": 0.5618,
+      "gamma_at_12h": 0.2898,
+      "gamma_at_24h": 0.0771,
+      "half_life_hours": 6.28
+    },
+    {
+      "feature": "pH",
+      "w_gamma_x": 0.1029,
+      "b_gamma_x": -0.0709,
+      "gamma_at_6h": 0.5791,
+      "gamma_at_12h": 0.3124,
+      "gamma_at_24h": 0.0909,
+      "half_life_hours": 6.74
+    },
+    {
+      "feature": "Potassium",
+      "w_gamma_x": 0.099,
+      "b_gamma_x": -0.0058,
+      "gamma_at_6h": 0.5552,
+      "gamma_at_12h": 0.3064,
+      "gamma_at_24h": 0.0934,
+      "half_life_hours": 7.0
+    },
+    {
+      "feature": "Resp",
+      "w_gamma_x": 0.0947,
+      "b_gamma_x": 0.0805,
+      "gamma_at_6h": 0.5228,
+      "gamma_at_12h": 0.2962,
+      "gamma_at_24h": 0.0951,
+      "half_life_hours": 7.32
+    },
+    {
+      "feature": "TroponinI",
+      "w_gamma_x": 0.0934,
+      "b_gamma_x": 0.0027,
+      "gamma_at_6h": 0.5694,
+      "gamma_at_12h": 0.3251,
+      "gamma_at_24h": 0.106,
+      "half_life_hours": 7.42
+    },
+    {
+      "feature": "SaO2",
+      "w_gamma_x": 0.0904,
+      "b_gamma_x": -0.0315,
+      "gamma_at_6h": 0.5999,
+      "gamma_at_12h": 0.3488,
+      "gamma_at_24h": 0.1179,
+      "half_life_hours": 7.67
+    },
+    {
+      "feature": "Phosphate",
+      "w_gamma_x": 0.0644,
+      "b_gamma_x": 0.0079,
+      "gamma_at_6h": 0.6743,
+      "gamma_at_12h": 0.4583,
+      "gamma_at_24h": 0.2117,
+      "half_life_hours": 10.77
+    },
+    {
+      "feature": "Temp",
+      "w_gamma_x": 0.0636,
+      "b_gamma_x": -0.0629,
+      "gamma_at_6h": 0.7271,
+      "gamma_at_12h": 0.4964,
+      "gamma_at_24h": 0.2314,
+      "half_life_hours": 10.9
+    },
+    {
+      "feature": "Lactate",
+      "w_gamma_x": 0.0627,
+      "b_gamma_x": -0.0538,
+      "gamma_at_6h": 0.7243,
+      "gamma_at_12h": 0.4971,
+      "gamma_at_24h": 0.2342,
+      "half_life_hours": 11.05
+    },
+    {
+      "feature": "WBC",
+      "w_gamma_x": 0.0562,
+      "b_gamma_x": -0.026,
+      "gamma_at_6h": 0.7325,
+      "gamma_at_12h": 0.5227,
+      "gamma_at_24h": 0.2662,
+      "half_life_hours": 12.33
+    },
+    {
+      "feature": "HCO3",
+      "w_gamma_x": 0.041,
+      "b_gamma_x": -0.0164,
+      "gamma_at_6h": 0.795,
+      "gamma_at_12h": 0.6217,
+      "gamma_at_24h": 0.3802,
+      "half_life_hours": 16.91
+    },
+    {
+      "feature": "Bilirubin_direct",
+      "w_gamma_x": 0.0151,
+      "b_gamma_x": -0.0483,
+      "gamma_at_6h": 0.9589,
+      "gamma_at_12h": 0.8761,
+      "gamma_at_24h": 0.7313,
+      "half_life_hours": 46.05
+    },
+    {
+      "feature": "Hgb",
+      "w_gamma_x": -0.0043,
+      "b_gamma_x": 0.0352,
+      "gamma_at_6h": 0.9909,
+      "gamma_at_12h": 1.0,
+      "gamma_at_24h": 1.0,
+      "half_life_hours": 200.0
+    }
+  ],
+  "grud_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5148,
+      "val_auprc": 0.06546
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.44205,
+      "val_auprc": 0.06585
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.4126,
+      "val_auprc": 0.06901
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.39168,
+      "val_auprc": 0.06598
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.37853,
+      "val_auprc": 0.068
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.36769,
+      "val_auprc": 0.06672
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.35193,
+      "val_auprc": 0.07103
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.34712,
+      "val_auprc": 0.06819
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.33014,
+      "val_auprc": 0.06519
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.32674,
+      "val_auprc": 0.06415
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.31528,
+      "val_auprc": 0.06489
+    }
+  ],
+  "lstm_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.52348,
+      "val_auprc": 0.08552
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.44601,
+      "val_auprc": 0.07976
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.43139,
+      "val_auprc": 0.07045
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.39498,
+      "val_auprc": 0.06811
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.38017,
+      "val_auprc": 0.06703
+    }
+  ],
+  "group_kfold_cv": {
+    "xgboost_full_cv": {
+      "utility_mean": 0.403242441006508,
+      "utility_std": 0.04765473977387954,
+      "auroc_mean": 0.8236115125522862,
+      "auroc_std": 0.03723206131418851,
+      "auprc_mean": 0.10642630458717403,
+      "auprc_std": 0.010073674733730222,
+      "brier_mean": 0.017522280359025443
+    },
+    "lightgbm_full_cv": {
+      "utility_mean": 0.3590795339065259,
+      "utility_std": 0.049645196127302275,
+      "auroc_mean": 0.8129514006468677,
+      "auroc_std": 0.02530706800793843,
+      "auprc_mean": 0.10297204356861497,
+      "auprc_std": 0.008317080629460249,
+      "brier_mean": 0.01762430116271313
+    }
+  }
+}

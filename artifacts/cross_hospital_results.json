@@ -1,0 +1,406 @@
+{
+  "A_to_B": {
+    "source_hospital": "A",
+    "target_hospital": "B",
+    "source_stays": 2000,
+    "target_stays": 2000,
+    "models": {
+      "XGBoost_Full": {
+        "threshold": 0.018000000000000002,
+        "normalized_utility": 0.16450188026025198,
+        "observed_utility": -738.677777777777,
+        "inaction_utility": -1044.8888888888882,
+        "best_utility": 816.5555555555559,
+        "auroc": 0.7564523738004143,
+        "auprc": 0.06504797398791579,
+        "brier_score": 0.014288558990227344,
+        "ece": 0.006958545848242341,
+        "hour_sensitivity": 0.6217194570135747,
+        "hour_specificity": 0.7683813805871462,
+        "patient_sensitivity": 0.7796610169491526,
+        "patient_specificity": 0.4532412327311371,
+        "patient_ppv": 0.08206958073148975,
+        "median_lead_time_h": 12.0,
+        "iqr_lead_time_h": 6.0,
+        "false_alarms_per_24h": 5.491541678876841,
+        "fa_per_24h_at_80_sens": 5.7821349601726295,
+        "median_lead_h_at_80_sens": 12.0,
+        "n_stays": 2000,
+        "n_sepsis_stays": 118,
+        "n_hours": 76725,
+        "reliability": {
+          "mean_predicted_prob": [
+            0.0160390731819264,
+            0.14168495968578307,
+            0.23935111625196873,
+            0.3268285298135105
+          ],
+          "fraction_positives": [
+            0.012071729787262708,
+            0.07859733978234583,
+            0.07905686546463246,
+            0.1732283464566929
+          ],
+          "bin_counts": [
+            74223,
+            1654,
+            721,
+            127,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "LightGBM_Full": {
+        "threshold": 0.022,
+        "normalized_utility": 0.06662090371873802,
+        "observed_utility": -920.8777777777751,
+        "inaction_utility": -1044.8888888888882,
+        "best_utility": 816.5555555555559,
+        "auroc": 0.7163517037437724,
+        "auprc": 0.03665682576810114,
+        "brier_score": 0.014311818918102343,
+        "ece": 0.0038891284319396845,
+        "hour_sensitivity": 0.43981900452488687,
+        "hour_specificity": 0.8114652208410473,
+        "patient_sensitivity": 0.7033898305084746,
+        "patient_specificity": 0.4479277364505845,
+        "patient_ppv": 0.07397504456327986,
+        "median_lead_time_h": 10.0,
+        "iqr_lead_time_h": 7.0,
+        "false_alarms_per_24h": 4.479420305298772,
+        "fa_per_24h_at_80_sens": 6.359485307829608,
+        "median_lead_h_at_80_sens": 10.0,
+        "n_stays": 2000,
+        "n_sepsis_stays": 118,
+        "n_hours": 76725,
+        "reliability": {
+          "mean_predicted_prob": [
+            0.015046653773628722,
+            0.13644332867819378,
+            0.2220678676643965,
+            0.3320012366823022,
+            0.4197239055383204
+          ],
+          "fraction_positives": [
+            0.013110941822701576,
+            0.06436512580456408,
+            0.07777777777777778,
+            0.0,
+            0.0
+          ],
+          "bin_counts": [
+            74823,
+            1709,
+            180,
+            12,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "Masked_LSTM": {
+        "threshold": 0.026000000000000002,
+        "normalized_utility": 0.1328657553870951,
+        "observed_utility": -797.5666666666656,
+        "inaction_utility": -1044.8888888888882,
+        "best_utility": 816.5555555555559,
+        "auroc": 0.7590001328385199,
+        "auprc": 0.041462919114278705,
+        "brier_score": 0.014074977075214098,
+        "ece": 0.0026019323019121255,
+        "hour_sensitivity": 0.3212669683257919,
+        "hour_specificity": 0.9046151811690029,
+        "patient_sensitivity": 0.4745762711864407,
+        "patient_specificity": 0.722635494155154,
+        "patient_ppv": 0.09688581314878893,
+        "median_lead_time_h": 7.0,
+        "iqr_lead_time_h": 10.25,
+        "false_alarms_per_24h": 2.262727442256973,
+        "fa_per_24h_at_80_sens": 5.585528944774489,
+        "median_lead_h_at_80_sens": 12.0,
+        "n_stays": 2000,
+        "n_sepsis_stays": 118,
+        "n_hours": 76725,
+        "reliability": {
+          "mean_predicted_prob": [
+            0.011591614905908224,
+            0.12270073406295574
+          ],
+          "fraction_positives": [
+            0.014009016092677046,
+            0.08633093525179857
+          ],
+          "bin_counts": [
+            76308,
+            417,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "GRUD": {
+        "threshold": 0.034,
+        "normalized_utility": 0.12006804751387838,
+        "observed_utility": -821.3888888888878,
+        "inaction_utility": -1044.8888888888882,
+        "best_utility": 816.5555555555559,
+        "auroc": 0.7364908251665567,
+        "auprc": 0.036977629332244376,
+        "brier_score": 0.014132826520196476,
+        "ece": 0.002881175077652663,
+        "hour_sensitivity": 0.36470588235294116,
+        "hour_specificity": 0.8729965617561491,
+        "patient_sensitivity": 0.5169491525423728,
+        "patient_specificity": 0.7640807651434643,
+        "patient_ppv": 0.12079207920792079,
+        "median_lead_time_h": 12.0,
+        "iqr_lead_time_h": 7.0,
+        "false_alarms_per_24h": 3.0050350321016595,
+        "fa_per_24h_at_80_sens": 6.589338519327597,
+        "median_lead_h_at_80_sens": 12.0,
+        "n_stays": 2000,
+        "n_sepsis_stays": 118,
+        "n_hours": 76725,
+        "reliability": {
+          "mean_predicted_prob": [
+            0.015631436878136215,
+            0.13610307505104444
+          ],
+          "fraction_positives": [
+            0.013809416832952308,
+            0.057034220532319393
+          ],
+          "bin_counts": [
+            75673,
+            1052,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "B_to_A": {
+    "source_hospital": "B",
+    "target_hospital": "A",
+    "source_stays": 2000,
+    "target_stays": 2000,
+    "models": {
+      "XGBoost_Full": {
+        "threshold": 0.014,
+        "normalized_utility": 0.15625544213275955,
+        "observed_utility": -1213.8777777777798,
+        "inaction_utility": -1682.4444444444443,
+        "best_utility": 1316.2777777777778,
+        "auroc": 0.6619328380697824,
+        "auprc": 0.04046558959348318,
+        "brier_score": 0.022307861216051144,
+        "ece": 0.003724405582777315,
+        "hour_sensitivity": 0.6948863636363637,
+        "hour_specificity": 0.5563591577899192,
+        "patient_sensitivity": 0.8532608695652174,
+        "patient_specificity": 0.2533039647577093,
+        "patient_ppv": 0.1037673496364838,
+        "median_lead_time_h": 12.0,
+        "iqr_lead_time_h": 1.0,
+        "false_alarms_per_24h": 10.545295404814004,
+        "fa_per_24h_at_80_sens": 9.92305550029839,
+        "median_lead_h_at_80_sens": 12.0,
+        "n_stays": 2000,
+        "n_sepsis_stays": 184,
+        "n_hours": 78083,
+        "reliability": {
+          "mean_predicted_prob": [
+            0.02057400568053524,
+            0.1344063589158365,
+            0.2357518555310057,
+            0.33707741840279143,
+            0.4519313917066558
+          ],
+          "fraction_positives": [
+            0.02133269732745028,
+            0.0599396291504959,
+            0.040740740740740744,
+            0.0,
+            0.0
+          ],
+          "bin_counts": [
+            75471,
+            2319,
+            270,
+            19,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "LightGBM_Full": {
+        "threshold": 0.03,
+        "normalized_utility": 0.09837893917780033,
+        "observed_utility": -1387.4333333333261,
+        "inaction_utility": -1682.4444444444443,
+        "best_utility": 1316.2777777777778,
+        "auroc": 0.6442399556668846,
+        "auprc": 0.03297170161519843,
+        "brier_score": 0.02227678956964513,
+        "ece": 0.004311347138276408,
+        "hour_sensitivity": 0.36761363636363636,
+        "hour_specificity": 0.7789657115155326,
+        "patient_sensitivity": 0.6467391304347826,
+        "patient_specificity": 0.3738986784140969,
+        "patient_ppv": 0.09474522292993631,
+        "median_lead_time_h": 11.0,
+        "iqr_lead_time_h": 7.5,
+        "false_alarms_per_24h": 5.255460513228566,
+        "fa_per_24h_at_80_sens": 7.94684702605928,
+        "median_lead_h_at_80_sens": 12.0,
+        "n_stays": 2000,
+        "n_sepsis_stays": 184,
+        "n_hours": 78083,
+        "reliability": {
+          "mean_predicted_prob": [
+            0.019994510144104617,
+            0.12635613314574493,
+            0.2185360494146617
+          ],
+          "fraction_positives": [
+            0.022464288043832756,
+            0.027636363636363636,
+            0.0
+          ],
+          "bin_counts": [
+            76655,
+            1375,
+            53,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "Masked_LSTM": {
+        "threshold": 0.026000000000000002,
+        "normalized_utility": 0.24290901680345342,
+        "observed_utility": -954.0277777777774,
+        "inaction_utility": -1682.4444444444443,
+        "best_utility": 1316.2777777777778,
+        "auroc": 0.7024361401245662,
+        "auprc": 0.06607790394616715,
+        "brier_score": 0.021782662532488496,
+        "ece": 0.006282722275451278,
+        "hour_sensitivity": 0.39829545454545456,
+        "hour_specificity": 0.8696592115089815,
+        "patient_sensitivity": 0.5706521739130435,
+        "patient_specificity": 0.6894273127753304,
+        "patient_ppv": 0.15695067264573992,
+        "median_lead_time_h": 12.0,
+        "iqr_lead_time_h": 8.0,
+        "false_alarms_per_24h": 3.0570917047941117,
+        "fa_per_24h_at_80_sens": 7.607559180425701,
+        "median_lead_h_at_80_sens": 12.0,
+        "n_stays": 2000,
+        "n_sepsis_stays": 184,
+        "n_hours": 78083,
+        "reliability": {
+          "mean_predicted_prob": [
+            0.01626462235259953,
+            0.1248130256701993
+          ],
+          "fraction_positives": [
+            0.022541272301130906,
+            0.0
+          ],
+          "bin_counts": [
+            78079,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "GRUD": {
+        "threshold": 0.022,
+        "normalized_utility": 0.27527280137836496,
+        "observed_utility": -856.9777777777773,
+        "inaction_utility": -1682.4444444444443,
+        "best_utility": 1316.2777777777778,
+        "auroc": 0.7181340397806928,
+        "auprc": 0.06477223607596119,
+        "brier_score": 0.021688636706649344,
+        "ece": 0.0028728389155173004,
+        "hour_sensitivity": 0.5704545454545454,
+        "hour_specificity": 0.7536260367123934,
+        "patient_sensitivity": 0.7554347826086957,
+        "patient_specificity": 0.43722466960352424,
+        "patient_ppv": 0.11972437553832903,
+        "median_lead_time_h": 12.0,
+        "iqr_lead_time_h": 4.0,
+        "false_alarms_per_24h": 5.809906504873682,
+        "fa_per_24h_at_80_sens": 6.647622836681919,
+        "median_lead_h_at_80_sens": 12.0,
+        "n_stays": 2000,
+        "n_sepsis_stays": 184,
+        "n_hours": 78083,
+        "reliability": {
+          "mean_predicted_prob": [
+            0.01657483014982932,
+            0.1331697098977286,
+            0.22273257452130754
+          ],
+          "fraction_positives": [
+            0.017848443843031123,
+            0.10633540372670808,
+            0.08227848101265822
+          ],
+          "bin_counts": [
+            73900,
+            4025,
+            158,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}
