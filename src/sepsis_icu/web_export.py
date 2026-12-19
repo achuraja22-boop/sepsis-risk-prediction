@@ -44,7 +44,14 @@ def _humanize_reason(feat: str, val: Any, direction: str) -> str:
 
 
 def _clean_series(arr: np.ndarray) -> List[Any]:
-    return [None if (v is None or (isinstance(v, float) and np.isnan(v))) else round(float(v), 2) for v in arr]
+    out: List[Any] = []
+    for v in arr:
+        if v is None:
+            out.append(None)
+        else:
+            fv = float(v)
+            out.append(None if not np.isfinite(fv) else round(fv, 2))
+    return out
 
 
 def export_vercel_dashboard_data(out_path: Path | None = None) -> Path:
@@ -164,7 +171,7 @@ def export_vercel_dashboard_data(out_path: Path | None = None) -> Path:
         "patients": patients_payload,
     }
 
-    target_path.write_text(json.dumps(payload, separators=(",", ":")), encoding="utf-8")
+    target_path.write_text(json.dumps(payload, separators=(",", ":"), allow_nan=False), encoding="utf-8")
     return target_path
 
 
